@@ -1,0 +1,1 @@
+Add itentsiAuthManagement plugin skill
