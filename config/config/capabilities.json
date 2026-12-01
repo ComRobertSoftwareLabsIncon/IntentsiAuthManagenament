@@ -1,0 +1,258 @@
+{
+  "$schema": "../contracts/capabilities.schema.json",
+  "version": "1.0.0",
+  "registry": {
+    "id": "itentsi-auth-capability-registry",
+    "name": "Intentsi Authentication Capability Registry",
+    "status": "development",
+    "defaultPolicy": "deny",
+    "allowWildcardGrants": false,
+    "requireRegisteredCapabilities": true,
+    "requireServerSideEvaluation": true
+  },
+  "riskLevels": {
+    "low": {
+      "approvalRequired": false,
+      "auditRequired": true
+    },
+    "medium": {
+      "approvalRequired": false,
+      "auditRequired": true
+    },
+    "high": {
+      "approvalRequired": true,
+      "auditRequired": true
+    },
+    "critical": {
+      "approvalRequired": true,
+      "auditRequired": true,
+      "requireStepUpAuthentication": true
+    }
+  },
+  "capabilities": [
+    {
+      "id": "identity.verify",
+      "domain": "identity",
+      "description": "Initiate and verify customer identity through a trusted provider.",
+      "risk": "high",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["identity:self"],
+      "actions": ["verify", "read-status"],
+      "revocable": true
+    },
+    {
+      "id": "identity.read.self",
+      "domain": "identity",
+      "description": "Read the authenticated subject's own identity status.",
+      "risk": "low",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "evidenceRequired": false,
+      "resources": ["identity:self"],
+      "actions": ["read"],
+      "revocable": true
+    },
+    {
+      "id": "identity.revoke",
+      "domain": "identity",
+      "description": "Revoke or suspend an identity verification relationship.",
+      "risk": "critical",
+      "enabled": true,
+      "approvalRequired": true,
+      "authenticationRequired": true,
+      "stepUpAuthenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["identity:self", "identity:managed"],
+      "actions": ["revoke", "suspend"],
+      "revocable": true
+    },
+    {
+      "id": "age.assurance",
+      "domain": "age-assurance",
+      "description": "Verify an age threshold using trusted, subject-bound evidence.",
+      "risk": "high",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["age-evidence:self"],
+      "actions": ["verify", "read-status"],
+      "revocable": true
+    },
+    {
+      "id": "passkeys.register",
+      "domain": "authentication",
+      "description": "Register a WebAuthn passkey for the authenticated subject.",
+      "risk": "medium",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["passkey:self"],
+      "actions": ["register"],
+      "revocable": true
+    },
+    {
+      "id": "passkeys.authenticate",
+      "domain": "authentication",
+      "description": "Authenticate using a registered WebAuthn credential.",
+      "risk": "medium",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": false,
+      "evidenceRequired": true,
+      "resources": ["passkey:self"],
+      "actions": ["authenticate"],
+      "revocable": true
+    },
+    {
+      "id": "passkeys.revoke",
+      "domain": "authentication",
+      "description": "Revoke a registered passkey.",
+      "risk": "high",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "stepUpAuthenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["passkey:self"],
+      "actions": ["revoke"],
+      "revocable": true
+    },
+    {
+      "id": "consent.grant",
+      "domain": "consent",
+      "description": "Grant explicit, purpose-specific application consent.",
+      "risk": "medium",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["consent:self"],
+      "actions": ["grant"],
+      "revocable": true
+    },
+    {
+      "id": "consent.revoke",
+      "domain": "consent",
+      "description": "Revoke previously granted application consent.",
+      "risk": "low",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "evidenceRequired": false,
+      "resources": ["consent:self"],
+      "actions": ["revoke"],
+      "revocable": true
+    },
+    {
+      "id": "device-data.read.interaction-metadata",
+      "domain": "device-data",
+      "description": "Read explicitly permitted interaction metadata for an approved purpose.",
+      "risk": "high",
+      "enabled": false,
+      "approvalRequired": true,
+      "authenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["device-data:interaction-metadata"],
+      "actions": ["read"],
+      "requiresConsent": true,
+      "requiresPlatformPermission": true,
+      "revocable": true
+    },
+    {
+      "id": "privacy.read",
+      "domain": "privacy",
+      "description": "Read the authenticated subject's privacy and data-management information.",
+      "risk": "low",
+      "enabled": true,
+      "approvalRequired": false,
+      "authenticationRequired": true,
+      "evidenceRequired": false,
+      "resources": ["privacy:self"],
+      "actions": ["read"],
+      "revocable": true
+    },
+    {
+      "id": "audit.read",
+      "domain": "audit",
+      "description": "Read authorized audit records.",
+      "risk": "high",
+      "enabled": true,
+      "approvalRequired": true,
+      "authenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["audit:self"],
+      "actions": ["read"],
+      "revocable": true
+    },
+    {
+      "id": "agent.delegate",
+      "domain": "agent-governance",
+      "description": "Delegate a limited set of capabilities to an authorized agent.",
+      "risk": "critical",
+      "enabled": true,
+      "approvalRequired": true,
+      "authenticationRequired": true,
+      "stepUpAuthenticationRequired": true,
+      "evidenceRequired": true,
+      "resources": ["agent:self", "delegation:self"],
+      "actions": ["delegate", "revoke-delegation"],
+      "constraints": {
+        "cannotExceedDelegatorPrivileges": true,
+        "requireExpiry": true,
+        "preserveOriginatingPrincipal": true,
+        "requireAuditTrail": true
+      },
+      "revocable": true
+    }
+  ],
+  "grantRules": {
+    "defaultEffect": "deny",
+    "requireSubjectBinding": true,
+    "requireResourceScope": true,
+    "requirePurposeBinding": true,
+    "requireExpiryForDelegation": true,
+    "preventPrivilegeEscalation": true,
+    "noSelfPrivilegeEscalation": true,
+    "noWildcardPermissions": true
+  },
+  "evaluation": {
+    "location": "server",
+    "decisionPoint": "PolicyDecisionPoint",
+    "requiredInputs": [
+      "principal",
+      "subject",
+      "capability",
+      "action",
+      "resource",
+      "purpose",
+      "environment",
+      "timestamp",
+      "identityStatus",
+      "authenticationContext",
+      "evidence",
+      "consent",
+      "platformPermission"
+    ],
+    "decisionResults": [
+      "permit",
+      "deny",
+      "not-applicable",
+      "indeterminate"
+    ],
+    "indeterminateEffect": "deny"
+  },
+  "audit": {
+    "enabled": true,
+    "recordGrant": true,
+    "recordDenial": true,
+    "recordRevocation": true,
+    "recordDelegation": true,
+    "recordPolicyVersion": true
+  }
+}
