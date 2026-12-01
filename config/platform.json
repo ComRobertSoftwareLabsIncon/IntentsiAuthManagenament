@@ -1,0 +1,107 @@
+
+{
+  "$schema": "../contracts/platform.schema.json",
+  "platform": {
+    "id": "itentsi-auth-management",
+    "name": "itentsiAuthManagement",
+    "version": "0.1.0",
+    "organization": "Robert Software Labs, Inc.",
+    "environment": "development",
+    "status": "initializing"
+  },
+  "runtime": {
+    "language": "typescript",
+    "moduleSystem": "esm",
+    "minimumNodeVersion": "20",
+    "configurationFormat": "json"
+  },
+  "clients": {
+    "web": {
+      "enabled": true,
+      "type": "web"
+    },
+    "pwa": {
+      "enabled": true,
+      "type": "progressive-web-app"
+    },
+    "ios": {
+      "enabled": true,
+      "type": "browser-compatible",
+      "requiresMacOS": false,
+      "requiresXcode": false,
+      "nativeSwiftRequired": false
+    }
+  },
+  "database": {
+    "provider": "postgresql",
+    "enabled": true,
+    "connection": {
+      "source": "environment",
+      "variable": "DATABASE_URL"
+    },
+    "migrations": {
+      "enabled": true,
+      "directory": "database/migrations"
+    }
+  },
+  "identity": {
+    "enabled": true,
+    "providerMode": "adapter",
+    "requireVerifiedEvidence": true
+  },
+  "authentication": {
+    "enabled": true,
+    "methods": [
+      "webauthn",
+      "passkeys"
+    ],
+    "serverSideVerification": true
+  },
+  "ageAssurance": {
+    "enabled": true,
+    "providerMode": "adapter",
+    "requireSubjectBinding": true,
+    "failClosed": true
+  },
+  "authorization": {
+    "enabled": true,
+    "defaultPolicy": "deny",
+    "requireServerSideEvaluation": true
+  },
+  "llm": {
+    "enabled": false,
+    "integration": "web-gateway",
+    "authority": "non-authoritative",
+    "requireSchemaValidation": true
+  },
+  "gpu": {
+    "enabled": false,
+    "optional": true,
+    "providerMode": "adapter",
+    "requiredForCoreOperations": false
+  },
+  "security": {
+    "failClosed": true,
+    "secretsSource": "environment",
+    "clientSideSecretsAllowed": false,
+    "auditEnabled": true,
+    "requireExplicitConsent": true
+  },
+  "privacy": {
+    "dataMinimization": true,
+    "localProcessingPreferred": true,
+    "rawBiometricStorage": false,
+    "retentionPolicyRequired": true
+  },
+  "accessibility": {
+    "enabled": true,
+    "target": "WCAG-2.2-AA",
+    "responsiveDesign": true
+  },
+  "governance": {
+    "providerAgnostic": true,
+    "modularArchitecture": true,
+    "humanApprovalForSensitiveActions": true,
+    "unverifiedSuccessClaimsAllowed": false
+  }
+}
