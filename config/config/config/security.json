@@ -1,0 +1,157 @@
+
+{
+  "$schema": "../contracts/security.schema.json",
+  "version": "1.0.0",
+  "security": {
+    "mode": "secure-by-default",
+    "failClosed": true,
+    "defaultAuthorization": "deny",
+    "trustClientAssertions": false,
+    "requireServerSideValidation": true
+  },
+  "authentication": {
+    "requireAuthenticatedSession": true,
+    "session": {
+      "secureCookies": true,
+      "httpOnly": true,
+      "sameSite": "strict",
+      "rotateAfterAuthentication": true,
+      "idleTimeoutMinutes": 30,
+      "absoluteTimeoutHours": 12,
+      "invalidateOnCredentialRevocation": true
+    },
+    "passkeys": {
+      "enabled": true,
+      "requireChallenge": true,
+      "challengeSingleUse": true,
+      "verifySignatureServerSide": true,
+      "validateOrigin": true,
+      "validateRelyingPartyId": true,
+      "requireUserVerification": true,
+      "rejectReplay": true
+    },
+    "rateLimiting": {
+      "enabled": true,
+      "maxAttempts": 5,
+      "windowSeconds": 300,
+      "lockoutSeconds": 900
+    }
+  },
+  "identity": {
+    "requireTrustedProvider": true,
+    "verifyProviderResponse": true,
+    "verifySubjectBinding": true,
+    "rejectExpiredEvidence": true,
+    "rejectRevokedEvidence": true,
+    "allowSelfDeclaredVerification": false
+  },
+  "ageAssurance": {
+    "enabled": true,
+    "requireVerifiedIdentity": true,
+    "requireSubjectBinding": true,
+    "requireFreshEvidence": true,
+    "rejectExpiredEvidence": true,
+    "rejectInvalidEvidence": true,
+    "storeRawIdentityDocuments": false,
+    "storeRawBiometricData": false,
+    "minimumEvidence": "trusted-provider-result"
+  },
+  "authorization": {
+    "enabled": true,
+    "defaultPolicy": "deny",
+    "requirePolicyDecision": true,
+    "requireCapabilityRegistration": true,
+    "allowWildcardPermissions": false,
+    "preventPrivilegeEscalation": true,
+    "requireExplicitApprovalForSensitiveActions": true,
+    "enforceDelegationLimits": true
+  },
+  "consent": {
+    "requireExplicitConsent": true,
+    "requirePurposeBinding": true,
+    "requireDataCategoryBinding": true,
+    "allowImplicitConsent": false,
+    "allowConsentInheritance": false,
+    "revocationMustBeImmediate": true
+  },
+  "deviceData": {
+    "requireBrowserPermission": true,
+    "requireOperatingSystemPermissionWhereApplicable": true,
+    "requireApplicationConsent": true,
+    "requireAuthorizationDecision": true,
+    "allowSilentCollection": false,
+    "allowPermissionBypass": false
+  },
+  "api": {
+    "requireInputValidation": true,
+    "requireOutputValidation": true,
+    "requireCorrelationId": true,
+    "requireIdempotencyForWrites": true,
+    "maxRequestBodyBytes": 1048576,
+    "requestTimeoutMilliseconds": 30000,
+    "cors": {
+      "allowCredentials": true,
+      "allowWildcardOrigins": false,
+      "originsSource": "environment"
+    }
+  },
+  "secrets": {
+    "source": "environment",
+    "allowSecretsInSourceCode": false,
+    "allowSecretsInJson": false,
+    "allowSecretsInLogs": false,
+    "requireRotationPolicy": true
+  },
+  "encryption": {
+    "requireTransportEncryption": true,
+    "requireDatabaseEncryptionAtRest": true,
+    "requireEncryptedSensitiveFields": true,
+    "privateKeysStoredInApplicationDatabase": false
+  },
+  "llm": {
+    "allowAuthoritativeSecurityDecisions": false,
+    "allowCredentialAccess": false,
+    "allowDirectPermissionChanges": false,
+    "requireOutputValidation": true,
+    "treatModelOutputAsUntrusted": true
+  },
+  "gpu": {
+    "optional": true,
+    "allowSecurityDecisionAuthority": false,
+    "allowDirectIdentityMutation": false
+  },
+  "audit": {
+    "enabled": true,
+    "appendOnly": true,
+    "recordAuthenticationEvents": true,
+    "recordIdentityDecisions": true,
+    "recordAgeAssuranceDecisions": true,
+    "recordAuthorizationDecisions": true,
+    "recordConsentChanges": true,
+    "recordCredentialRevocation": true,
+    "excludePasswords": true,
+    "excludeTokens": true,
+    "excludePrivateKeys": true,
+    "excludeRawBiometricData": true
+  },
+  "privacy": {
+    "dataMinimization": true,
+    "requireRetentionPolicy": true,
+    "requireDeletionWorkflow": true,
+    "requireAccessReview": true
+  },
+  "monitoring": {
+    "enabled": true,
+    "alertOnRepeatedAuthenticationFailure": true,
+    "alertOnPrivilegeEscalationAttempt": true,
+    "alertOnProviderIntegrityFailure": true,
+    "alertOnUnauthorizedDataAccess": true
+  },
+  "incidentResponse": {
+    "enabled": true,
+    "requireIncidentAuditTrail": true,
+    "supportCredentialRevocation": true,
+    "supportSessionInvalidation": true,
+    "supportProviderIsolation": true
+  }
+}
