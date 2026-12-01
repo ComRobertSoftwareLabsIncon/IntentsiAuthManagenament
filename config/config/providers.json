@@ -1,0 +1,105 @@
+
+{
+  "$schema": "../contracts/providers.schema.json",
+  "version": "1.0.0",
+  "providerStrategy": {
+    "mode": "adapter",
+    "vendorLockIn": false,
+    "allowUnconfiguredProviders": true,
+    "requireConnectionTest": true
+  },
+  "identity": {
+    "enabled": true,
+    "activeProvider": null,
+    "providers": [],
+    "requiredCapabilities": [
+      "identity.verify",
+      "identity.read.self",
+      "identity.revoke"
+    ]
+  },
+  "ageAssurance": {
+    "enabled": true,
+    "activeProvider": null,
+    "providers": [],
+    "requirements": {
+      "requireVerifiedIdentity": true,
+      "requireSubjectBinding": true,
+      "requireEvidenceExpiry": true,
+      "failClosed": true,
+      "storeRawDocuments": false
+    }
+  },
+  "authentication": {
+    "enabled": true,
+    "activeProvider": "webauthn",
+    "providers": [
+      {
+        "id": "webauthn",
+        "type": "passkey",
+        "adapter": "@platform/adapters/webauthn",
+        "enabled": true,
+        "serverSideVerification": true,
+        "requireUserVerification": true
+      }
+    ]
+  },
+  "llm": {
+    "enabled": false,
+    "activeProvider": null,
+    "mode": "web-api",
+    "providers": [],
+    "requirements": {
+      "authoritativeDecisions": false,
+      "validateOutputSchema": true,
+      "allowDirectAuthorization": false,
+      "requireServerSidePolicy": true
+    }
+  },
+  "gpu": {
+    "enabled": false,
+    "activeProvider": null,
+    "executionMode": "optional",
+    "providers": [],
+    "requirements": {
+      "independentAdapter": true,
+      "requiredForIdentity": false,
+      "requiredForAuthentication": false,
+      "requiredForAuthorization": false
+    }
+  },
+  "database": {
+    "provider": "postgresql",
+    "enabled": true,
+    "connection": {
+      "source": "environment",
+      "variable": "DATABASE_URL"
+    }
+  },
+  "devicePermissions": {
+    "enabled": true,
+    "providerMode": "browser-native",
+    "requireExplicitPermission": true
+  },
+  "providerHealth": {
+    "connectionTestRequired": true,
+    "healthCheckIntervalSeconds": 300,
+    "timeoutMilliseconds": 10000,
+    "retry": {
+      "enabled": true,
+      "maxAttempts": 3,
+      "backoff": "exponential"
+    }
+  },
+  "secrets": {
+    "source": "environment",
+    "allowCredentialsInJson": false,
+    "allowCredentialsInClient": false
+  },
+  "security": {
+    "failClosed": true,
+    "rejectUnknownProviders": true,
+    "rejectUnverifiedProviderResults": true,
+    "requireProviderIdentityBinding": true
+  }
+}
